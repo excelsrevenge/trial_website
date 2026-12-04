@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something for You 🌷</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #eee3f5, #f9e9ed, #e5efdf);
+    color: #51445a;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 28px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid white;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(90, 65, 100, 0.13);
+    position: relative;
+    z-index: 1;
+}
+
+.flowers {
+    font-size: 30px;
+    letter-spacing: 8px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #795b83;
+    margin: 10px 0;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.4;
+    color: #71577a;
+}
+
+p {
+    line-height: 1.7;
+    color: #82758a;
+}
+
+.progress {
+    height: 7px;
+    background: #eee6f0;
+    border-radius: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ad8fbd, #d6a5b6);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 11px 0;
+    border: 1px solid #e3d4e8;
+    border-radius: 14px;
+    background: #f8f1fa;
+    color: #705a79;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #eadbed;
+    transform: translateY(-2px);
+}
+
+button.primary {
+    background: #94749f;
+    color: white;
+    border: none;
+    margin-top: 22px;
+}
+
+button.primary:hover {
+    background: #795b83;
+}
+
+button:focus-visible {
+    outline: 3px solid #b48fc0;
+    outline-offset: 3px;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    font-size: 17px;
+    margin-top: 22px;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    font-size: 20px;
+    opacity: 0.55;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.small {
+    font-size: 12px;
+    color: #a397aa;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="flowers">🌷 🪻 🌸</div>
+
+    <section id="welcome">
+        <h1>A Little Something for You</h1>
+        <p>
+            I've made something for you.<br>
+            Nothing complicated... just a few questions
+            and something I'd like to ask.
+        </p>
+        <button class="primary" onclick="startQuestions()">
+            Let's begin ✨
+        </button>
+    </section>
+
+    <section id="quiz" class="hidden">
+        <p id="questionNumber">Question 1 of 7</p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <div id="answers"></div>
+        <p id="selectedMessage"></p>
+    </section>
+
+    <section id="final" class="hidden">
+        <div class="flowers">🌷 🪻 🌸</div>
+        <h1>One Last Thing...</h1>
+
+        <h2>
+            There's something I've wanted to ask you...
+        </h2>
+
+        <p>Would you like to go out with me? 💜</p>
+
+        <button class="primary" onclick="showResponse('yes')">
+            Yes! I'd like that 💗
+        </button>
+
+        <button onclick="showResponse('maybe')">
+            I'm not sure yet 🌷
+        </button>
+
+        <button onclick="showResponse('no')">
+            No, but thank you for asking
+        </button>
+
+        <p id="message"></p>
+    </section>
+
+    <p class="small">Made with a little courage and lots of flowers ✨</p>
+
+</div>
+
+<script>
+
+// EDIT YOUR QUESTIONS AND ANSWERS HERE!
+
+const questions = [
+    {
+        question: "First things first... what's your ideal weekend?",
+        answers: [
+            "Staying in and watching movies 🍿",
+            "Going out somewhere fun ✨",
+            "Sleeping for approximately 48 hours 😴",
+            "A little bit of everything!"
+        ]
+    },
+    {
+        question: "If you could visit anywhere right now, where would you go?",
+        answers: [
+            "Somewhere near the ocean 🌊",
+            "A beautiful mountain town 🏔️",
+            "A city full of lights 🌃",
+            "Anywhere with good food!"
+        ]
+    },
+    {
+        question: "Pick a flower!",
+        answers: [
+            "Tulips 🌷",
+            "Lavender 🪻",
+            "Lilies 🌸",
+            "All of them!"
+        ]
+    },
+    {
+        question: "What's your favourite kind of conversation?",
+        answers: [
+            "Random nonsense 😂",
+            "Deep conversations 🌙",
+            "Talking about literally anything",
+            "Making each other laugh"
+        ]
+    },
+    {
+        question: "Choose a perfect evening!",
+        answers: [
+            "A sunset walk 🌅",
+            "A movie night 🎬",
+            "A cute little café ☕",
+            "Something spontaneous!"
+        ]
+    },
+    {
+        question: "Do you think little gestures can make someone's day?",
+        answers: [
+            "Absolutely! 💗",
+            "Definitely",
+            "It depends on the gesture",
+            "Yes, more than people realise"
+        ]
+    },
+    {
+        question: "Okay, one more question before the big one...",
+        answers: [
+            "I'm curious now 👀",
+            "Should I be nervous? 😂",
+            "Go on...",
+            "You've got my attention!"
+        ]
+    }
+];
+
+let currentQuestion = 0;
+
+function startQuestions() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("questionText").textContent = q.question;
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion) / questions.length * 100) + "%";
+
+    document.getElementById("selectedMessage").textContent = "";
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.onclick = () => nextQuestion();
+        answersDiv.appendChild(button);
+    });
+}
+
+function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("final").classList.remove("hidden");
+        document.getElementById("progressBar").style.width = "100%";
+    }
+}
+
+function showResponse(choice) {
+    const message = document.getElementById("message");
+
+    if (choice === "yes") {
+        message.textContent =
+            "YOU JUST MADE MY DAY! 💜 I was really hoping you'd say yes!";
+    }
+
+    else if (choice === "maybe") {
+        message.textContent =
+            "That's completely okay! 💜 Take your time. There's no pressure.";
+    }
+
+    else {
+        message.textContent =
+            "Thank you for being honest 🌷 I appreciate it. No hard feelings!";
+    }
+}
+
+// Floating flower petals
+const petals = ["🌸", "🌷", "🪻"];
+
+for (let i = 0; i < 12; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = petals[i % petals.length];
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (7 + Math.random() * 9) + "s";
+    petal.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(petal);
+}
+
+</script>
+
+</body>
+</html>
